@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteFlux | GPX to Video Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 4L6 14v20l18 10 18-10V14L24 4z" stroke="url(#logo-gradient)" stroke-width="2" fill="none"/>
+                    <path d="M12 20l6 4 6-8 6 12 6-6" stroke="url(#logo-gradient)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="20" r="3" fill="#00FF88"/>
+                    <circle cx="36" cy="22" r="3" fill="#FF6B35"/>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="6" y1="4" x2="42" y2="44">
+                            <stop stop-color="#00FF88"/>
+                            <stop offset="1" stop-color="#FF6B35"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">RouteFlux</span>
+            </div>
+            <nav class="nav">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="https://github.com" target="_blank" class="nav-link">GitHub</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Now supporting Instagram Reels, TikTok & YouTube Shorts</span>
+            </div>
+            <h1 class="hero-title">
+                Transform your <span class="gradient-text">GPX routes</span> into
+                stunning videos
+            </h1>
+            <p class="hero-subtitle">
+                Upload your GPS track and get a beautiful animated video ready for social media.
+                With elevation profiles, stats overlay, and smooth camera movements.
+            </p>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload">
+            <div class="upload-card">
+                <div class="upload-area" id="dropZone">
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 4v40M32 4L18 18M32 4l14 14" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 44v12a4 4 0 004 4h40a4 4 0 004-4V44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="upload-title">Drop your GPX file here</h3>
+                    <p class="upload-subtitle">or click to browse</p>
+                    <input type="file" id="fileInput" accept=".gpx" hidden>
+                    <button class="upload-btn" id="browseBtn">
+                        <span>Select GPX File</span>
+                    </button>
+                </div>
+
+                <!-- File Info (hidden by default) -->
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-icon">📍</div>
+                    <div class="file-details">
+                        <span class="file-name" id="fileName">route.gpx</span>
+                        <span class="file-size" id="fileSize">124 KB</span>
+                    </div>
+                    <button class="remove-btn" id="removeFile">×</button>
+                </div>
+
+                <!-- Options -->
+                <div class="options-section" id="optionsSection" style="display: none;">
+                    <h4 class="options-title">Video Settings</h4>
+                    
+                    <div class="option-group">
+                        <label class="option-label">Platform Preset</label>
+                        <div class="preset-buttons">
+                            <button class="preset-btn active" data-preset="instagram_reels">
+                                <span class="preset-icon">📷</span>
+                                <span>Instagram</span>
+                            </button>
+                            <button class="preset-btn" data-preset="tiktok">
+                                <span class="preset-icon">🎵</span>
+                                <span>TikTok</span>
+                            </button>
+                            <button class="preset-btn" data-preset="youtube_shorts">
+                                <span class="preset-icon">▶️</span>
+                                <span>YouTube</span>
+                            </button>
+                            <button class="preset-btn" data-preset="landscape">
+                                <span class="preset-icon">🖥️</span>
+                                <span>Landscape</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label class="option-label">Duration: <span id="durationValue">30</span>s</label>
+                        <input type="range" id="durationSlider" min="5" max="60" value="30" class="slider">
+                        <div class="slider-labels">
+                            <span>5s</span>
+                            <span>60s</span>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label class="option-label">Watermark</label>
+                        <input type="text" id="watermarkInput" class="text-input" value="RouteFlux" placeholder="Your brand name">
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button class="generate-btn" id="generateBtn" style="display: none;">
+                    <span class="btn-text">Generate Video</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Stats Preview (hidden by default) -->
+        <section class="stats-preview" id="statsPreview" style="display: none;">
+            <h3 class="stats-title">Route Analysis</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">📏</span>
+                    <span class="stat-value" id="statDistance">--</span>
+                    <span class="stat-label">Distance</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⏱️</span>
+                    <span class="stat-value" id="statDuration">--</span>
+                    <span class="stat-label">Duration</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⚡</span>
+                    <span class="stat-value" id="statSpeed">--</span>
+                    <span class="stat-label">Avg Speed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⛰️</span>
+                    <span class="stat-value" id="statElevation">--</span>
+                    <span class="stat-label">Elevation Gain</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processing Section (hidden by default) -->
+        <section class="processing-section" id="processingSection" style="display: none;">
+            <div class="processing-card">
+                <div class="processing-animation">
+                    <div class="processing-ring"></div>
+                    <div class="processing-icon">🎬</div>
+                </div>
+                <h3 class="processing-title">Generating your video...</h3>
+                <p class="processing-subtitle" id="processingStatus">Rendering frames</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Section (hidden by default) -->
+        <section class="result-section" id="resultSection" style="display: none;">
+            <div class="result-card">
+                <div class="video-container">
+                    <video id="resultVideo" controls playsinline>
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+                <div class="result-actions">
+                    <button class="download-btn" id="downloadBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                        <span>Download MP4</span>
+                    </button>
+                    <button class="share-btn" id="newVideoBtn">
+                        <span>Create Another</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <h2 class="section-title">Why RouteFlux?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Beautiful Maps</h3>
+                    <p>Dark theme maps with smooth route animations and real-time progress tracking.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Live Stats</h3>
+                    <p>Distance, speed, and elevation data overlaid in real-time as the route progresses.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Social Ready</h3>
+                    <p>Optimized for Instagram Reels, TikTok, and YouTube Shorts with perfect dimensions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⛰️</div>
+                    <h3>Elevation Profile</h3>
+                    <p>Visual elevation graph showing your climbs and descents throughout the route.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Made with ❤️ for athletes and adventurers</p>
+                <p class="footer-copyright">© 2024 RouteFlux. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

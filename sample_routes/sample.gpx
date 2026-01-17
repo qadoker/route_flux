@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="RouteFlux Sample">
+  <metadata>
+    <name>Baku Seaside Route</name>
+    <desc>Sample route along Baku Boulevard</desc>
+  </metadata>
+  <trk>
+    <name>Baku Boulevard Run</name>
+    <trkseg>
+      <trkpt lat="40.3625" lon="49.8372">
+        <ele>-28</ele>
+        <time>2024-01-15T08:00:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3630" lon="49.8380">
+        <ele>-27</ele>
+        <time>2024-01-15T08:01:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3638" lon="49.8392">
+        <ele>-26</ele>
+        <time>2024-01-15T08:02:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3645" lon="49.8405">
+        <ele>-25</ele>
+        <time>2024-01-15T08:03:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3655" lon="49.8420">
+        <ele>-24</ele>
+        <time>2024-01-15T08:04:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3668" lon="49.8438">
+        <ele>-23</ele>
+        <time>2024-01-15T08:05:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3680" lon="49.8455">
+        <ele>-22</ele>
+        <time>2024-01-15T08:06:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3695" lon="49.8475">
+        <ele>-21</ele>
+        <time>2024-01-15T08:07:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3710" lon="49.8495">
+        <ele>-20</ele>
+        <time>2024-01-15T08:08:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3725" lon="49.8515">
+        <ele>-19</ele>
+        <time>2024-01-15T08:09:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3742" lon="49.8538">
+        <ele>-18</ele>
+        <time>2024-01-15T08:10:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3760" lon="49.8560">
+        <ele>-17</ele>
+        <time>2024-01-15T08:11:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3778" lon="49.8585">
+        <ele>-16</ele>
+        <time>2024-01-15T08:12:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3798" lon="49.8610">
+        <ele>-15</ele>
+        <time>2024-01-15T08:13:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3818" lon="49.8638">
+        <ele>-14</ele>
+        <time>2024-01-15T08:14:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3840" lon="49.8665">
+        <ele>-13</ele>
+        <time>2024-01-15T08:15:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3862" lon="49.8695">
+        <ele>-12</ele>
+        <time>2024-01-15T08:16:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3885" lon="49.8725">
+        <ele>-11</ele>
+        <time>2024-01-15T08:17:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3910" lon="49.8758">
+        <ele>-10</ele>
+        <time>2024-01-15T08:18:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3935" lon="49.8790">
+        <ele>-9</ele>
+        <time>2024-01-15T08:19:00Z</time>
+      </trkpt>
+      <trkpt lat="40.3960" lon="49.8825">
+        <ele>-8</ele>
+        <time>2024-01-15T08:20:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
